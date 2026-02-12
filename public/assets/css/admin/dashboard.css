@@ -1,0 +1,173 @@
+:root {
+    --bg-soft: #fff9f9;       /* Un blanco con un toque rosado mínimo */
+    --rose-main: #f4dada;     /* Rosa palo suave */
+    --rose-dark: #e5b7b7;      /* Rosa para detalles y hover */
+    --gold-text: #b7966b;     /* Dorado para títulos */
+    --text-dark: #5a5252;     /* Gris cálido para que sea legible */
+}
+
+body {
+    background-color: var(--bg-soft);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    margin: 0; padding: 0;
+}
+
+/* Header con estilo "Nube" */
+.admin-header {
+    background: white;
+    padding: 30px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--rose-main);
+}
+
+.admin-header h1 {
+    font-size: 1.4rem;
+    color: var(--gold-text);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Menú de Botones Redondeados (Pills) */
+.admin-menu {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 40px 0;
+}
+
+.menu-pill {
+    background: white;
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 2px solid var(--rose-main);
+    transition: 0.3s;
+}
+
+.menu-pill:hover {
+    background: var(--rose-main);
+    transform: translateY(-3px);
+}
+
+/* Tarjetas de Resumen Rositas */
+.stats-container {
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.stat-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(244, 218, 218, 0.3);
+    border: 1px solid var(--rose-main);
+}
+
+.stat-box i { color: var(--rose-dark); font-size: 1.5rem; margin-bottom: 10px; display: block; }
+.stat-box span { font-size: 0.75rem; color: #aaa; text-transform: uppercase; }
+.stat-box h3 { font-size: 2rem; margin: 5px 0; color: var(--text-dark); }
+
+/* Tabla "Elegante" */
+.table-card {
+    max-width: 1000px;
+    margin: 0 auto 80px;
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+}
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 15px; color: var(--gold-text); font-size: 0.8rem; border-bottom: 2px solid var(--bg-soft); }
+td { padding: 15px; border-bottom: 1px solid var(--bg-soft); font-size: 0.9rem; }
+
+/* Estados con colores semáforo */
+.status-pill {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* AMARILLO para Pendiente */
+.status-pendiente {
+    background-color: #fef9c3; /* Amarillo pastel */
+    color: #856404;
+}
+
+/* VERDE para Confirmada */
+.status-confirmada {
+    background-color: #dcfce7; /* Verde pastel */
+    color: #166534;
+}
+
+/* ROJO para Cancelada / Rechazada */
+.status-cancelada, .status-rechazada {
+    background-color: #fee2e2; /* Rojo pastel */
+    color: #991b1b;
+}
+
+.btn-logout {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.toast-success {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%); /* Lo centramos arriba */
+    background: #f4dada; /* El rosa palo de tu marca */
+    color: #8a6363;
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: 2px solid #e5b7b7;
+    z-index: 10000;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    
+    /* La animación dura 4 segundos en total */
+    animation: simpleFade 4s forwards;
+}
+
+@keyframes simpleFade {
+    0% { opacity: 0; top: 0; }        /* Aparece de arriba */
+    10% { opacity: 1; top: 30px; }    /* Se queda fijo */
+    80% { opacity: 1; top: 30px; }    /* Empieza a irse */
+    100% { opacity: 0; top: 0; display: none; } /* Desaparece */
+}
+
+/* Mensaje de Error (Igual que el de éxito pero en otro color) */
+.toast-error {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fee2e2; /* Rojo muy suave */
+    color: #991b1b;
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: 2px solid #f87171;
+    z-index: 10000;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    animation: simpleFade 4s forwards;
+}
