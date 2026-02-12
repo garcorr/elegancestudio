@@ -32,7 +32,7 @@
             </ul>
 
             <div class="nav-actions">
-                <?php if(session()->get('logged_in')): ?>
+                <?php if(session()->get('isLoggedIn')): ?>
                     <a href="<?= base_url('perfil') ?>" class="nav-link">
                         <i class="far fa-user-circle"></i> Mi Perfil
                     </a>

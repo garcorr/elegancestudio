@@ -9,7 +9,7 @@ class Usuarios extends Controller
     public function perfil()
 {
     $session = session();
-    if (!$session->get('logged_in')) {
+    if (!$session->get('isLoggedIn')) {
         return redirect()->to(base_url('login'));
     }
 

@@ -50,3 +50,8 @@
         </form>
     </div>
 </section>
+
+<script>
+    const URL_OBTENER_HORAS = '<?= base_url('citas/obtenerHorasDisponibles') ?>';
+</script>
+<script src="<?= base_url('assets/js/main.js') ?>"></script>

@@ -66,7 +66,6 @@ class Auth extends Controller
         if ($usuario) {
             if (password_verify($password, $usuario['contraseña'])) {
                 
-                // IMPORTANTE: Cambiado 'logged_in' por 'isLoggedIn' para que Admin.php lo reconozca
                 $ses_data = [
                     'id_usuario' => $usuario['id_usuario'],
                     'nombre'     => $usuario['nombre'],

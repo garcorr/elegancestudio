@@ -20,6 +20,7 @@ class Citas extends BaseController
     
     public function guardar()
     {
+        $db = \Config\Database::connect();
         $reservaModel = new ReservaModel();
 
         // 1. Recogemos los datos del formulario
@@ -48,6 +49,14 @@ class Citas extends BaseController
 
         if (empty($hora)) {
             return redirect()->back()->withInput()->with('error', 'No olvides seleccionar la hora.');
+        }
+
+        $existe = $db->table('reservas')
+                     ->where(['fecha' => $fecha, 'hora' => $hora, 'estado !=' => 'cancelada'])
+                     ->countAllResults();
+
+        if ($existe > 0) {
+            return redirect()->back()->withInput()->with('error', 'Esa hora ya se ha ocupado, elige otra.');
         }
 
         // 3. Si todo está bien, guardamos
@@ -85,5 +94,37 @@ class Citas extends BaseController
         } else {
             return redirect()->back()->with('error', 'No se pudo cancelar la cita.');
         }
+    }
+
+        public function obtenerHorasDisponibles()
+    {
+        $fechaSeleccionada = $this->request->getPost('fecha');
+        $db = \Config\Database::connect();
+
+        // 1. Sacamos las horas que ya existen para ese día y que NO estén canceladas
+        $ocupadas = $db->table('reservas')
+                    ->select('hora')
+                    ->where('fecha', $fechaSeleccionada)
+                    ->where('estado !=', 'cancelada')
+                    ->get()
+                    ->getResultArray();
+
+        // Convertimos a un array simple: ['10:00:00', '12:30:00']
+        $horasOcupadas = array_column($ocupadas, 'hora');
+
+        // 2. Definimos el horario de Nuria (Elegance Studio)
+        $horarioPosible = ['09:00', '10:00', '11:00', '12:00', '16:00', '17:00', '18:00', '19:00'];
+
+        // 3. Filtramos: solo devolvemos las que NO están en el array de ocupadas
+        $disponibles = [];
+        foreach ($horarioPosible as $h) {
+            // Formateamos para comparar (09:00 vs 09:00:00)
+            $h_completa = $h . ":00"; 
+            if (!in_array($h_completa, $horasOcupadas)) {
+                $disponibles[] = $h;
+            }
+        }
+
+        return $this->response->setJSON($disponibles);
     }
 }

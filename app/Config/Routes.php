@@ -32,7 +32,7 @@ $routes->post('contacto/enviar', 'Contacto::enviar');
 
 $routes->get('reservas', 'Citas::index');
 $routes->post('guardar_cita', 'Citas::guardar');
-
+$routes->post('citas/obtenerHorasDisponibles', 'Citas::obtenerHorasDisponibles');
 $routes->post('cancelar_cita/(:num)', 'Citas::cancelar/$1');
 
 $routes->get('admin/servicios', 'Admin::servicios');

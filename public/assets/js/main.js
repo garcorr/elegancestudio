@@ -337,18 +337,22 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // 6.1 Inicialización de Flatpickr (Calendario Elegante)
     const fechaInput = document.getElementById('fecha_picker');
-    if (fechaInput) {
-        flatpickr("#fecha_picker", { 
-            locale: "es", 
-            minDate: "today", 
-            maxDate: new Date().fp_incr(90), 
-            dateFormat: "Y-m-d", 
-            altInput: true, 
-            altFormat: "d F, Y",
-            disableMobile: "true"
-        });
-        console.log("Calendario Flatpickr configurado.");
-    }
+        if (fechaInput) {
+            flatpickr("#fecha_picker", { 
+                locale: "es", 
+                minDate: "today", 
+                maxDate: new Date().fp_incr(90), 
+                dateFormat: "Y-m-d", 
+                altInput: true, 
+                altFormat: "d F, Y",
+                disableMobile: "true",
+                // NUEVO: Ejecutar la carga de horas al elegir fecha
+                onChange: function(selectedDates, dateStr) {
+                    cargarHorasDisponibles(dateStr);
+                }
+            });
+            console.log("Calendario Flatpickr configurado.");
+        }
 
     // 6.2 Filtrado de Servicios según Categoría seleccionada
     const filtroCat = document.getElementById('filtro_categoria');
@@ -373,6 +377,50 @@ document.addEventListener('DOMContentLoaded', function() {
                     opt.style.display = 'none';  // Ocultar si es de otra categoría
                 }
             });
+        });
+    }
+
+    // ======================================================
+    // 7. DISPONIBILIDAD DE HORAS EN TIEMPO REAL
+    // Objetivo: Cargar huecos libres mediante AJAX al elegir fecha
+    // ======================================================
+    function cargarHorasDisponibles(fechaSeleccionada) {
+        const selectHora = document.getElementById('hora');
+        if (!selectHora || !fechaSeleccionada) return;
+
+        console.log("Comprobando disponibilidad para el día:", fechaSeleccionada);
+
+        selectHora.disabled = true;
+        selectHora.options[0].innerText = "Consultando disponibilidad...";
+
+        fetch('citas/obtenerHorasDisponibles', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: 'fecha=' + fechaSeleccionada
+        })
+        .then(response => response.json())
+        .then(horasLibres => {
+            selectHora.disabled = false;
+            selectHora.innerHTML = '<option value="" selected disabled>-- Selecciona una hora --</option>';
+
+            if (horasLibres.length > 0) {
+                horasLibres.forEach(hora => {
+                    const horaLimpia = hora.substring(0, 5);
+                    const option = document.createElement('option');
+                    option.value = horaLimpia;
+                    option.text = horaLimpia + " hs";
+                    selectHora.appendChild(option);
+                });
+            } else {
+                selectHora.innerHTML = '<option value="" disabled>-- No hay huecos para este día --</option>';
+            }
+        })
+        .catch(error => {
+            console.error('Error AJAX:', error);
+            selectHora.disabled = false;
         });
     }
 });
