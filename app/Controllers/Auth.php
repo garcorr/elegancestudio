@@ -8,6 +8,8 @@ class Auth extends Controller
 {
     public function registro()
     {
+        helper(['form']);
+
         $data['title'] = "Crear Cuenta | Elegance Studio";
         echo view('templates/header', $data);
         echo view('auth/registro');
@@ -20,13 +22,27 @@ class Auth extends Controller
         $usuarios = $db->table('usuarios');
 
         $rules = [
-            'nombre' => 'required|min_length[3]',
-            'email'  => 'required|valid_email|is_unique[usuarios.email]',
+            'nombre'   => 'required|min_length[3]',
+            'email'    => 'required|valid_email|is_unique[usuarios.email]',
             'password' => 'required|min_length[5]'
         ];
 
-        if (!$this->validate($rules)) {
-            return redirect()->back()->withInput()->with('error', 'Revisa los datos. El email debe ser único y la contraseña de 5 caracteres.');
+        $errors = [
+            'email' => [
+                'is_unique' => 'Este correo electrónico ya está registrado.',
+                'valid_email' => 'Por favor, introduce un correo electrónico válido.',
+                'required' => 'El correo electrónico es obligatorio.'
+            ],
+            'nombre' => [
+                'min_length' => 'El nombre debe tener al menos 3 caracteres.'
+            ],
+            'password' => [
+                'min_length' => 'La contraseña debe tener al menos 5 caracteres.'
+            ]
+        ];
+    
+        if (!$this->validate($rules, $errors)) {
+            return redirect()->back()->withInput();
         }
 
         $nombre = $this->request->getPost('nombre');

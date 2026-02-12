@@ -1273,3 +1273,10 @@ html {
     color: #888;
     background: #eee;
 }
+
+/* Para que los errores de validación no tengan puntos de lista */
+.error-msg-js, .errors ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}

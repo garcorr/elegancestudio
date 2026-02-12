@@ -14,6 +14,16 @@
                 </ul>
             </div>
         <?php endif; ?>
+        
+        <?php if (validation_errors()): ?>
+            <div style="background-color: #fce8e8; color: #c0392b; border: 1px solid #fadbd8; padding: 12px 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; animation: slideInDown 0.4s ease-out;">
+                <i class="fas fa-exclamation-triangle" style="margin-right: 10px;"></i>
+                <strong>Por favor, corrige lo siguiente:</strong>
+                <div style="margin-top: 5px; margin-left: 25px;">
+                    <?= validation_list_errors() ?>
+                </div>
+            </div>
+        <?php endif; ?>
 
         <form action="<?= base_url('registrar_usuario') ?>" method="POST" class="auth-form" id="formRegistro" novalidate>
             
