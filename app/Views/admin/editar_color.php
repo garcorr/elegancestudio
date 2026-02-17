@@ -11,7 +11,7 @@
         body { font-family: 'Poppins', sans-serif; }
         .edit-card { 
             max-width: 400px; 
-            margin: 80px auto; 
+            margin: 30px auto;
             background: white; 
             padding: 40px; 
             border-radius: 30px; 
@@ -40,7 +40,7 @@
             cursor: pointer; 
             transition: 0.3s;
         }
-        .btn-save:hover { background: #d4a373; }
+        .btn-save:hover { opacity: 0.9; transform: translateY(-2px); }
         .label-rose {
             display: block; 
             margin-bottom: 10px; 
@@ -49,27 +49,53 @@
             font-size: 0.8rem;
             text-transform: uppercase;
         }
+
+        .admin-error-box { 
+            background: #fff5f5; 
+            border-left: 5px solid #e53e3e; 
+            padding: 15px; 
+            border-radius: 10px; 
+            margin: 0 auto 20px; 
+            color: #c53030; 
+            text-align: left; 
+            max-width: 400px;
+        }
     </style>
 </head>
 <body>
-
-    <?php if(session()->getFlashdata('error_msg')): ?>
-        <div class="toast-error"><i class="fas fa-exclamation-triangle"></i> <?= session()->getFlashdata('error_msg') ?></div>
-    <?php endif; ?>
 
     <header class="admin-header">
         <h1>Editar <span style="font-weight: 300;">Color</span></h1>
         <a href="<?= base_url('admin/colores') ?>" class="btn-logout">Volver</a>
     </header>
 
+    <div style="padding: 0 20px; margin-top: 30px;">
+        <?php if(session()->getFlashdata('error_msg')): ?>
+            <div class="admin-error-box">
+                <i class="fas fa-exclamation-circle"></i> <?= session()->getFlashdata('error_msg') ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if(session()->getFlashdata('errors')): ?>
+            <div class="admin-error-box">
+                <i class="fas fa-shield-alt"></i> <strong>Revisa los datos:</strong>
+                <ul style="margin: 5px 0 0 20px; padding: 0; font-size: 0.9rem;">
+                    <?php foreach(session()->getFlashdata('errors') as $error): ?>
+                        <li><?= esc($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+    </div>
+
     <div class="edit-card">
         <form action="<?= base_url('admin/colores/actualizar/'.$color['id_color']) ?>" method="POST" novalidate>
             
             <label class="label-rose">Nombre del Color</label>
-            <input type="text" name="nombre" class="input-rose" value="<?= esc($color['nombre']) ?>">
+            <input type="text" name="nombre" class="input-rose" value="<?= old('nombre', esc($color['nombre'])) ?>" placeholder="Ej: Rojo Pasión">
             
             <label class="label-rose">Tonalidad del Esmalte</label>
-            <input type="color" name="codigo_hex" value="<?= $color['codigo_hex'] ?>" style="width: 100%; height: 60px; border: 1px solid var(--rose-main); border-radius: 15px; cursor: pointer; margin-bottom: 25px; background: #fff; padding: 5px;">
+            <input type="color" name="codigo_hex" value="<?= old('codigo_hex', $color['codigo_hex']) ?>" style="width: 100%; height: 60px; border: 1px solid var(--rose-main); border-radius: 15px; cursor: pointer; margin-bottom: 25px; background: #fff; padding: 5px;">
             
             <button type="submit" class="btn-save">GUARDAR CAMBIOS</button>
         </form>

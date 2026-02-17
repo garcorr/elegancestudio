@@ -72,14 +72,11 @@ function confirmarCancelacion(id) {
     const btn = document.getElementById('btn-cancel-' + id);
     const form = document.getElementById('form-cancelar-' + id);
 
-    // Si es la primera vez que hace clic
     if (!btn.classList.contains('confirmando')) {
         btn.classList.add('confirmando');
         btn.innerHTML = "<i class='fas fa-exclamation-triangle'></i> ¿Seguro?";
         btn.style.backgroundColor = "#e74c3c";
         btn.style.color = "white";
-        
-        // Si no hace clic otra vez en 3 segundos, vuelve a la normalidad
         setTimeout(() => {
             btn.classList.remove('confirmando');
             btn.innerHTML = "<i class='fas fa-times'></i> Cancelar";

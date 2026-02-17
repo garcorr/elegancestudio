@@ -1,9 +1,9 @@
 :root {
-    --bg-soft: #fff9f9;       /* Un blanco con un toque rosado mínimo */
-    --rose-main: #f4dada;     /* Rosa palo suave */
-    --rose-dark: #e5b7b7;      /* Rosa para detalles y hover */
-    --gold-text: #b7966b;     /* Dorado para títulos */
-    --text-dark: #5a5252;     /* Gris cálido para que sea legible */
+    --bg-soft: #fff9f9;      
+    --rose-main: #f4dada;   
+    --rose-dark: #e5b7b7;    
+    --gold-text: #b7966b;  
+    --text-dark: #5a5252;  
 }
 
 body {
@@ -13,7 +13,7 @@ body {
     margin: 0; padding: 0;
 }
 
-/* Header con estilo "Nube" */
+
 .admin-header {
     background: white;
     padding: 30px 50px;
@@ -21,6 +21,7 @@ body {
     justify-content: space-between;
     align-items: center;
     border-bottom: 2px solid var(--rose-main);
+    margin: 0;
 }
 
 .admin-header h1 {
@@ -31,7 +32,7 @@ body {
     margin: 0;
 }
 
-/* Menú de Botones Redondeados (Pills) */
+
 .admin-menu {
     display: flex;
     justify-content: center;
@@ -56,7 +57,7 @@ body {
     transform: translateY(-3px);
 }
 
-/* Tarjetas de Resumen Rositas */
+
 .stats-container {
     max-width: 1000px;
     margin: 0 auto 40px;
@@ -78,7 +79,7 @@ body {
 .stat-box span { font-size: 0.75rem; color: #aaa; text-transform: uppercase; }
 .stat-box h3 { font-size: 2rem; margin: 5px 0; color: var(--text-dark); }
 
-/* Tabla "Elegante" */
+
 .table-card {
     max-width: 1000px;
     margin: 0 auto 80px;
@@ -92,7 +93,7 @@ table { width: 100%; border-collapse: collapse; }
 th { text-align: left; padding: 15px; color: var(--gold-text); font-size: 0.8rem; border-bottom: 2px solid var(--bg-soft); }
 td { padding: 15px; border-bottom: 1px solid var(--bg-soft); font-size: 0.9rem; }
 
-/* Estados con colores semáforo */
+
 .status-pill {
     padding: 6px 14px;
     border-radius: 8px;
@@ -103,21 +104,20 @@ td { padding: 15px; border-bottom: 1px solid var(--bg-soft); font-size: 0.9rem; 
     border: 1px solid rgba(0,0,0,0.05);
 }
 
-/* AMARILLO para Pendiente */
+
 .status-pendiente {
-    background-color: #fef9c3; /* Amarillo pastel */
+    background-color: #fef9c3; 
     color: #856404;
 }
 
-/* VERDE para Confirmada */
+
 .status-confirmada {
-    background-color: #dcfce7; /* Verde pastel */
+    background-color: #dcfce7; 
     color: #166534;
 }
 
-/* ROJO para Cancelada / Rechazada */
 .status-cancelada, .status-rechazada {
-    background-color: #fee2e2; /* Rojo pastel */
+    background-color: #fee2e2;
     color: #991b1b;
 }
 
@@ -134,8 +134,8 @@ td { padding: 15px; border-bottom: 1px solid var(--bg-soft); font-size: 0.9rem; 
     position: fixed;
     top: 30px;
     left: 50%;
-    transform: translateX(-50%); /* Lo centramos arriba */
-    background: #f4dada; /* El rosa palo de tu marca */
+    transform: translateX(-50%); 
+    background: #f4dada;
     color: #8a6363;
     padding: 12px 25px;
     border-radius: 50px;
@@ -144,24 +144,22 @@ td { padding: 15px; border-bottom: 1px solid var(--bg-soft); font-size: 0.9rem; 
     font-weight: 600;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     
-    /* La animación dura 4 segundos en total */
     animation: simpleFade 4s forwards;
 }
 
 @keyframes simpleFade {
-    0% { opacity: 0; top: 0; }        /* Aparece de arriba */
-    10% { opacity: 1; top: 30px; }    /* Se queda fijo */
-    80% { opacity: 1; top: 30px; }    /* Empieza a irse */
-    100% { opacity: 0; top: 0; display: none; } /* Desaparece */
+    0% { opacity: 0; top: 0; }       
+    10% { opacity: 1; top: 30px; }   
+    80% { opacity: 1; top: 30px; }   
+    100% { opacity: 0; top: 0; display: none; } 
 }
 
-/* Mensaje de Error (Igual que el de éxito pero en otro color) */
 .toast-error {
     position: fixed;
     top: 30px;
     left: 50%;
     transform: translateX(-50%);
-    background: #fee2e2; /* Rojo muy suave */
+    background: #fee2e2;
     color: #991b1b;
     padding: 12px 25px;
     border-radius: 50px;

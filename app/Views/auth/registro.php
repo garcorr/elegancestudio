@@ -4,24 +4,20 @@
         <p class="subtitle-auth">Únete a Elegance Studio y gestiona tus citas.</p>
 
         <?php if(session()->getFlashdata('errors')): ?>
-            <div class="alert-auth error-list">
-                <ul style="list-style: none; padding: 0; margin: 0;">
-                <?php foreach(session()->getFlashdata('errors') as $error): ?>
-                    <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
-                        <i class="fas fa-exclamation-circle"></i> <?= esc($error) ?>
+            <div class="alert-auth error-list" style="background-color: #fce8e8; color: #c0392b; border: 1px solid #fadbd8; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <strong style="display: block; margin-bottom: 10px;">
+                    <i class="fas fa-exclamation-triangle"></i> Por favor, corrige lo siguiente:
+                </strong>
+                <ul style="list-style: none; padding: 0; margin: 0; margin-left: 5px;">
+                <?php 
+                    $mensajes = array_unique(session()->getFlashdata('errors')); 
+                    foreach($mensajes as $error): 
+                ?>
+                    <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 14px;">
+                        <i class="fas fa-exclamation-circle" style="font-size: 12px;"></i> <?= esc($error) ?>
                     </li>
                 <?php endforeach; ?>
                 </ul>
-            </div>
-        <?php endif; ?>
-        
-        <?php if (validation_errors()): ?>
-            <div style="background-color: #fce8e8; color: #c0392b; border: 1px solid #fadbd8; padding: 12px 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; animation: slideInDown 0.4s ease-out;">
-                <i class="fas fa-exclamation-triangle" style="margin-right: 10px;"></i>
-                <strong>Por favor, corrige lo siguiente:</strong>
-                <div style="margin-top: 5px; margin-left: 25px;">
-                    <?= validation_list_errors() ?>
-                </div>
             </div>
         <?php endif; ?>
 

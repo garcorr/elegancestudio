@@ -28,7 +28,7 @@ class Database extends Config
         'DSN'          => '',
         'hostname'     => 'localhost',
         'username'     => 'root',
-        'password'     => 'bbdd',
+        'password'     => '',
         'database'     => 'elegancestudio',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',

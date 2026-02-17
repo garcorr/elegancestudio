@@ -13,7 +13,7 @@
             <?php foreach ($colores as $c): ?>
                 <div class="color-card reveal">
                     <div class="color-circle" style="background-color: <?= esc($c['codigo_hex']) ?>;">
-                        <?php if(session()->get('logged_in')): ?>
+                        <?php if(session()->get('isLoggedIn')): ?>
                             <a href="<?= base_url('favoritos/guardar/'.$c['id_color']) ?>" class="fav-btn">
                                 <i class="fas fa-heart"></i> </a>
                         <?php else: ?>

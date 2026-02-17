@@ -17,49 +17,43 @@ class Auth extends Controller
     }
 
     public function registrar_usuario()
-    {
-        $db = \Config\Database::connect();
-        $usuarios = $db->table('usuarios');
+        {
+            $db = \Config\Database::connect();
+            $usuarios = $db->table('usuarios');
 
-        $rules = [
-            'nombre'   => 'required|min_length[3]',
-            'email'    => 'required|valid_email|is_unique[usuarios.email]',
-            'password' => 'required|min_length[5]'
-        ];
+            $rules = [
+                'nombre'           => 'required|min_length[3]',
+                'email'            => 'required|valid_email|is_unique[usuarios.email]',
+                'password'         => 'required|min_length[5]',
+                'password_confirm' => 'required|matches[password]'
+            ];
 
-        $errors = [
-            'email' => [
-                'is_unique' => 'Este correo electrónico ya está registrado.',
-                'valid_email' => 'Por favor, introduce un correo electrónico válido.',
-                'required' => 'El correo electrónico es obligatorio.'
-            ],
-            'nombre' => [
-                'min_length' => 'El nombre debe tener al menos 3 caracteres.'
-            ],
-            'password' => [
-                'min_length' => 'La contraseña debe tener al menos 5 caracteres.'
-            ]
-        ];
-    
-        if (!$this->validate($rules, $errors)) {
-            return redirect()->back()->withInput();
+            $messages = [
+                'email' => [
+                    'is_unique'   => 'Este correo electrónico ya está registrado.',
+                    'valid_email' => 'Por favor, introduce un correo electrónico válido.',
+                    'required'    => 'El correo electrónico es obligatorio.'
+                ],
+                'password_confirm' => [
+                    'matches' => 'Las contraseñas no coinciden.'
+                ]
+            ];
+
+            if (!$this->validate($rules, $messages)) {
+                $allErrors = $this->validator->getErrors();
+                return redirect()->back()->withInput()->with('errors', $allErrors);
+            }
+
+            $data = [
+                'nombre'     => $this->request->getPost('nombre'),
+                'email'      => $this->request->getPost('email'),
+                'contraseña' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
+                'rol'        => 'cliente'
+            ];
+
+            $usuarios->insert($data);
+            return redirect()->to(base_url('login'))->with('msg', '¡Cuenta creada con éxito!');
         }
-
-        $nombre = $this->request->getPost('nombre');
-        $email  = $this->request->getPost('email');
-        $pass   = $this->request->getPost('password');
-
-        $data = [
-            'nombre'     => $nombre,
-            'email'      => $email,
-            'contraseña' => password_hash($pass, PASSWORD_DEFAULT),
-            'rol'        => 'cliente'
-        ];
-
-        if ($usuarios->insert($data)) {
-            return redirect()->to(base_url('login'))->with('success_msg', '¡Registro con éxito! Ya puedes entrar.');
-        }
-    }
 
     public function login()
     {

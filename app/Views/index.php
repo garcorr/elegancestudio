@@ -8,7 +8,11 @@
             <p>Un espacio donde la profesionalidad y la elegancia se unen para cuidar de ti en Quart de Poblet.</p>
             <div class="hero-btns">
                 <a href="#beauty-services" class="btn-primary-elegance">Explorar Servicios</a>
-                <a href="login" class="btn-secondary-elegance">Pedir Cita</a>
+                <?php if(session()->get('isLoggedIn')): ?>
+                    <a href="<?= base_url('reservas') ?>" class="btn-secondary-elegance">PEDIR CITA</a>
+                <?php else: ?>
+                    <a href="<?= base_url('login') ?>" class="btn-secondary-elegance">PEDIR CITA</a>
+                <?php endif; ?>
             </div>
             </div>
             <div class="hero-visual reveal">

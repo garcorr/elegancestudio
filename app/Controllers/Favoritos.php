@@ -9,7 +9,7 @@ class Favoritos extends Controller
     public function guardar($id_color)
     {
         $session = session();
-        if (!$session->get('logged_in')) {
+        if (!$session->get('isLoggedIn')) {
             return redirect()->to(base_url('login'));
         }
 

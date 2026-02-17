@@ -70,6 +70,9 @@ class Admin extends Controller
         if (empty($id_cat)) return redirect()->back()->with('error_msg', 'Debes elegir una categoría para organizar el servicio.');
         if ($precio === "" || $precio === null) return redirect()->back()->with('error_msg', 'El precio es obligatorio.');
         if (strpos($precio, '.') !== false || strpos($precio, ',') !== false) return redirect()->back()->with('error_msg', 'Pon un precio sin decimales.');
+        if ((int)$precio <= 0) {
+            return redirect()->back()->with('error_msg', 'El precio debe ser mayor que 0. ¡No vamos a trabajar gratis! 😉');
+        }
 
         $db = \Config\Database::connect();
         $data = [
@@ -86,6 +89,12 @@ class Admin extends Controller
     public function borrarServicio($id) {
         if (!$this->checkAuth()) return redirect()->to(base_url('login'));
         $db = \Config\Database::connect();
+
+        $hayReservas = $db->table('reservas')->where('id_servicio', $id)->countAllResults();
+        if ($hayReservas > 0) {
+            return redirect()->back()->with('error_msg', "No puedes borrarlo: hay $hayReservas citas registradas con este servicio. Cancélalas o bórralas primero.");
+        }
+
         $db->table('servicios')->where('id_servicio', $id)->delete();
         return redirect()->to(base_url('admin/servicios'))->with('success_msg', 'Servicio eliminado correctamente');
     }
@@ -110,6 +119,9 @@ class Admin extends Controller
 
         if (empty($nombre) || empty($descripcion) || empty($id_cat) || $precio === "") return redirect()->back()->with('error_msg', 'No puedes dejar campos vacíos.');
         if (strpos($precio, '.') !== false || strpos($precio, ',') !== false) return redirect()->back()->with('error_msg', 'El precio debe ser un número entero.');
+        if ((int)$precio <= 0) {
+            return redirect()->back()->with('error_msg', 'El precio debe ser mayor que 0. ¡No vamos a trabajar gratis! 😉');
+        }
 
         $db = \Config\Database::connect();
         $db->table('servicios')->where('id_servicio', $id)->update([
@@ -261,7 +273,14 @@ class Admin extends Controller
     public function borrarUsuario($id) {
         if (!$this->checkAuth()) return redirect()->to(base_url('login'));
         $db = \Config\Database::connect();
+        
         if ($id == 1) return redirect()->back()->with('error_msg', 'No puedes eliminar al admin principal.');
+
+        $citasActivas = $db->table('reservas')->where('id_usuario', $id)->where('estado !=', 'cancelada')->countAllResults();
+        if ($citasActivas > 0) {
+            return redirect()->back()->with('error_msg', 'No puedes borrar a este cliente porque tiene citas activas.');
+        }
+
         $db->table('usuarios')->where('id_usuario', $id)->delete();
         return redirect()->to(base_url('admin/usuarios'))->with('success_msg', 'Usuario eliminado.');
     }
@@ -305,11 +324,19 @@ class Admin extends Controller
         return view('admin/reservas', $data);
     }
 
-    public function cambiarEstado($id, $nuevo_estado) {
+   public function cambiarEstado($id, $nuevo_estado) {
         if (!$this->checkAuth()) return redirect()->to(base_url('login'));
+        
         $db = \Config\Database::connect();
-        $db->table('reservas')->where('id_reserva', $id)->update(['estado' => $nuevo_estado]);
-        return redirect()->to(base_url('admin/reservas'))->with('success_msg', 'Estado actualizado.');
+        
+        // Usamos trim y strtolower para asegurar que coincida con el CSS
+        $estado_limpio = strtolower(trim($nuevo_estado));
+        
+        $db->table('reservas')
+        ->where('id_reserva', $id)
+        ->update(['estado' => $estado_limpio]);
+        
+        return redirect()->to(base_url('admin/reservas'))->with('msg', 'Estado actualizado a ' . $estado_limpio);
     }
 
     public function borrarReserva($id) {
@@ -322,5 +349,96 @@ class Admin extends Controller
     public function logout() {
         session()->destroy();
         return redirect()->to(base_url('login'))->with('success_msg', 'Sesión cerrada.');
+    }
+
+    public function comentarios() {
+    $db = \Config\Database::connect();
+    $builder = $db->table('comentarios');
+    $builder->select('comentarios.*, usuarios.nombre as cliente, servicios.nombre as servicio');
+    $builder->join('usuarios', 'usuarios.id_usuario = comentarios.id_usuario');
+    $builder->join('servicios', 'servicios.id_servicio = comentarios.id_servicio');
+    $builder->orderBy('fecha', 'DESC');
+    
+    $data['comentarios'] = $builder->get()->getResultArray();
+
+    return view('admin/comentarios', $data);
+}
+
+    public function borrar_comentario($id)
+    {
+        $db = \Config\Database::connect();
+        $db->table('comentarios')->where('id_comentario', $id)->delete();
+        
+        return redirect()->to(base_url('admin/comentarios'))->with('msg', 'Opinión eliminada con éxito.');
+    }
+
+
+    public function actualizar_comentario($id) {
+        $db = \Config\Database::connect();
+        $data = [
+            'comentario' => $this->request->getPost('comentario'),
+            'puntuacion' => $this->request->getPost('puntuacion')
+        ];
+        
+        $db->table('comentarios')->where('id_comentario', $id)->update($data);
+        return redirect()->to(base_url('admin/comentarios'))->with('msg', 'Opinión actualizada correctamente.');
+    }
+
+public function editar_cita($id)
+{
+    $session = session();
+    $db = \Config\Database::connect();
+    
+    $builder = $db->table('reservas');
+    $builder->select('reservas.*, usuarios.nombre as cliente, servicios.nombre as servicio');
+    $builder->join('usuarios', 'usuarios.id_usuario = reservas.id_usuario');
+    $builder->join('servicios', 'servicios.id_servicio = reservas.id_servicio');
+    $builder->where('id_reserva', $id);
+    
+    $data['cita'] = $builder->get()->getRowArray();
+
+    if (!$data['cita']) {
+        return redirect()->to(base_url('admin/reservas'))->with('error', 'Cita no encontrada');
+    }
+
+    echo view('admin/editar_cita', $data);
+}
+
+    public function actualizar_cita()
+    {
+        $db = \Config\Database::connect();
+        
+        $id_reserva = $this->request->getPost('id_reserva');
+        $fecha = $this->request->getPost('fecha');
+        $hora = $this->request->getPost('hora');
+        $estado = $this->request->getPost('estado');
+        $notas = $this->request->getPost('notas_admin');
+
+        if ($fecha < date('Y-m-d')) {
+            return redirect()->back()->with('error_msg', 'No puedes programar una cita en el pasado.');
+        }
+
+        $existe = $db->table('reservas')
+                    ->where('fecha', $fecha)
+                    ->where('hora', $hora)
+                    ->where('id_reserva !=', $id_reserva) 
+                    ->where('estado !=', 'cancelada') 
+                    ->get()
+                    ->getRow();
+
+        if ($existe) {
+            return redirect()->back()->with('error_msg', '¡Error! Ya hay una cita reservada para el día ' . date('d/m/Y', strtotime($fecha)) . ' a las ' . $hora);
+        }
+
+        $data = [
+            'fecha'       => $fecha,
+            'hora'        => $hora,
+            'estado'      => $estado,
+            'notas_admin' => $notas
+        ];
+
+        $db->table('reservas')->where('id_reserva', $id_reserva)->update($data);
+
+        return redirect()->to(base_url('admin/reservas'))->with('msg', 'Cita actualizada y horario verificado.');
     }
 }

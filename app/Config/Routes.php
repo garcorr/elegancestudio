@@ -34,6 +34,9 @@ $routes->get('reservas', 'Citas::index');
 $routes->post('guardar_cita', 'Citas::guardar');
 $routes->post('citas/obtenerHorasDisponibles', 'Citas::obtenerHorasDisponibles');
 $routes->post('cancelar_cita/(:num)', 'Citas::cancelar/$1');
+$routes->get('admin/citas/editar/(:num)', 'Admin::editar_cita/$1');
+$routes->post('admin/citas/actualizar', 'Admin::actualizar_cita');
+
 
 $routes->get('admin/servicios', 'Admin::servicios');
 $routes->post('admin/servicios/guardar', 'Admin::guardarServicio');
@@ -63,5 +66,14 @@ $routes->post('admin/usuarios/actualizar/(:num)', 'Admin::actualizarUsuario/$1')
 $routes->get('admin/reservas', 'Admin::reservas');
 $routes->get('admin/reservas/estado/(:num)/(:any)', 'Admin::cambiarEstado/$1/$2');
 $routes->get('admin/reservas/borrar/(:num)', 'Admin::borrarReserva/$1');
+
+$routes->get('admin/comentarios', 'Admin::comentarios');
+$routes->get('admin/comentarios/borrar/(:num)', 'Admin::borrar_comentario/$1');
+$routes->get('admin/comentarios/editar/(:num)', 'Admin::editar_comentario/$1');
+$routes->post('admin/comentarios/actualizar/(:num)', 'Admin::actualizar_comentario/$1');
+
+$routes->get('opiniones', 'Opiniones::index');
+$routes->post('opiniones/guardar', 'Opiniones::guardar');
+$routes->post('comentarios/guardar', 'Opiniones::guardar'); 
 
 $routes->get('admin/logout', 'Admin::logout');

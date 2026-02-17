@@ -24,6 +24,7 @@
         <a href="<?= base_url('admin/servicios') ?>" class="menu-pill">Servicios</a>
         <a href="<?= base_url('admin/colores') ?>" class="menu-pill">Colores</a>
         <a href="<?= base_url('admin/reservas') ?>" class="menu-pill">Citas</a>
+        <a href="<?= base_url('admin/comentarios') ?>" class="menu-pill">Opiniones</a>
         <a href="<?= base_url('admin/usuarios') ?>" class="menu-pill">Usuarios</a>
     </nav>
 

@@ -4,16 +4,13 @@
         <p class="subtitle-auth">Introduce tus datos para acceder a tu perfil.</p>
         
         <?php 
-            // Detectamos si es un error o un éxito para elegir el color
             $mensaje_exito = session()->getFlashdata('msg');
             $mensaje_error = session()->getFlashdata('error');
             
-            // Si hay cualquiera de los dos, preparamos los colores
             if ($mensaje_exito || $mensaje_error): 
                 $es_error = $mensaje_error ? true : false;
                 $texto = $es_error ? $mensaje_error : $mensaje_exito;
                 
-                // Colores: Verde si es éxito, Rojo si es error
                 $bgColor = $es_error ? '#fce8e8' : '#eafaf1';
                 $txtColor = $es_error ? '#c0392b' : '#27ae60';
                 $brdColor = $es_error ? '#fadbd8' : '#d4efdf';

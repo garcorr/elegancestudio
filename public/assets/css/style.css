@@ -42,7 +42,7 @@ body {
 }
 
 .nav-logo-custom img {
-    height: 70px;
+    height: 100px;
     width: auto;
     transition: all 0.3s ease;
 }
@@ -51,7 +51,7 @@ body {
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 40px;
+    gap: 15px;
     flex: 2; 
     justify-content: center;
 }
@@ -59,7 +59,7 @@ body {
 .nav-menu a {
     text-decoration: none;
     color: #666;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: 600;
@@ -178,7 +178,7 @@ body {
 }
 
 .btn-primary-elegance:hover { background: #d4a3a3; border-color: #d4a3a3; }
-
+.btn-secondary-elegance:hover { background: #d4a3a3; border-color: #d4a3a3; }
 .hero-visual {
     flex: 1;
     display: flex;
@@ -287,16 +287,6 @@ body {
 }
 
 
-@media (max-width: 768px) {
-    .elegant-card {
-        padding: 40px 25px;
-    }
-    .elegant-card .main-title {
-        font-size: 2.2rem;
-    }
-}
-
-
 .reveal {
     opacity: 0;
     transform: translateY(30px);
@@ -365,19 +355,6 @@ body {
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #4a4a4a;
-}
-
-@media (max-width: 1024px) {
-    .nav-container { padding: 10px 20px; }
-    .nav-menu { gap: 20px; }
-    .hero-content-wrapper { flex-direction: column; text-align: center; }
-    .hero-visual { justify-content: center; margin-top: 50px; }
-}
-
-@media (max-width: 768px) {
-    .nav-menu { display: none; }
-    .hero-text h1 { font-size: 2.8rem; }
-    .hero-visual img { width: 300px; height: 400px; }
 }
 
 .site-footer {
@@ -461,16 +438,6 @@ body {
     letter-spacing: 1px;
 }
 
-@media (max-width: 768px) {
-    .footer-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-    .footer-column h3::after {
-        left: 50%;
-        transform: translateX(-50%);
-    }
-}
 
 .servicios-page {
     padding: 80px 10%;
@@ -951,18 +918,17 @@ html {
     color: white;
 }
 
-/* Estilos Generales */
 .contacto-page { padding: 80px 0; background-color: #fcfcfc; }
 .contacto-card-principal { max-width: 900px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); overflow: hidden; }
 .contacto-header { text-align: center; padding: 40px 20px 10px; }
 .contacto-header h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #333; margin-bottom: 10px;}
 .linea-decorativa { width: 40px; height: 3px; background: #d4a3a3; margin: 0 auto; }
-/* Alineación Superior Perfecta */
+
 .contacto-flex {
     display: flex;
     padding: 20px 30px 50px;
-    gap:40px; /* Separamos un poco más las columnas */
-    align-items: flex-start; /* <--- ESTO OBLIGA A QUE TODO EMPIECE ARRIBA */
+    gap:40px;
+    align-items: flex-start;
 }
 
 .contacto-datos, .contacto-form {
@@ -973,7 +939,6 @@ html {
     padding-left: 20px;
 }
 
-/* El estilo de los títulos para que sean gemelos */
 .datos-title {
     font-size: 1.2rem;
     color: #333;
@@ -984,7 +949,6 @@ html {
     letter-spacing: 0.5px;
 }
 
-/* --- AQUÍ ESTÁ LO QUE PEDISTE: LOS RECTÁNGULOS --- */
 .info-box {
     display: flex;
     align-items: center;
@@ -995,14 +959,13 @@ html {
     border-radius: 12px;
     transition: all 0.3s ease;
     cursor: default;
-    margin-bottom: 15px; /* <--- Añade esto para que no se peguen los rectángulos entre sí */
+    margin-bottom: 15px; 
 }
 
-/* El icono rosita por defecto */
 .icon-wrapper {
     width: 40px;
     height: 40px;
-    background-color: #fdf2f7; /* Fondo rosa pálido circular */
+    background-color: #fdf2f7;  
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -1011,35 +974,32 @@ html {
 }
 
 .icon-wrapper i {
-    color: #d4a3a3; /* Icono rosa */
+    color: #d4a3a3; 
     font-size: 1.1rem;
 }
 
 .text-wrapper p { margin: 0; font-weight: 600; color: #555; font-size: 0.95rem; transition: color 0.3s; }
 .text-wrapper .label { font-size: 0.75rem; color: #999; display: block; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s;}
 
-/* --- EL EFECTO RESALTE (HOVER) --- */
 .info-box:hover {
-    background-color: #d4a3a3; /* El rectángulo se vuelve rosa */
+    background-color: #d4a3a3;
     border-color: #d4a3a3;
-    transform: translateX(10px); /* Se mueve un poquito a la derecha */
+    transform: translateX(10px); 
     box-shadow: 0 10px 20px rgba(212, 163, 163, 0.3);
 }
 
-/* Al pasar el ratón, textos e iconos se vuelven blancos */
 .info-box:hover .icon-wrapper { background-color: rgba(255,255,255,0.2); }
 .info-box:hover .icon-wrapper i { color: white; }
 .info-box:hover .text-wrapper p { color: white; }
 .info-box:hover .text-wrapper .label { color: rgba(255,255,255,0.8); }
 
-/* Estilos Formulario (Derecha) */
 .contacto-form { flex: 1.2; }
 .input-elegance { width: 100%; margin-bottom: 20px; padding: 12px 0; border: none; border-bottom: 1px solid #ddd; background: transparent; transition: 0.3s; }
 .input-elegance:focus { outline: none; border-bottom-color: #d4a3a3; }
 .btn-negro { width: 100%; padding: 15px; background: #333; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
 .btn-negro:hover { background: #d4a3a3; }
 
-/* Mapa */¡
+
 .contacto-mapa {
     width: 100%;
     margin-top: 20px; 
@@ -1064,51 +1024,37 @@ html {
     border: 1px solid #ddd;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .contacto-flex { flex-direction: column; padding: 30px; }
-}
-
-
-/* Limpiamos la alerta base para que no tenga color fijo */
 .alert-auth {
     padding: 15px;
     border-radius: 8px;
     margin-bottom: 20px;
     font-size: 0.9rem;
     animation: slideInDown 0.4s ease-out;
-    border: 1px solid transparent; /* Base neutral */
+    border: 1px solid transparent;
 }
 
-/* FORZAMOS EL ROJO solo cuando tenga la clase error-list */
 .alert-auth.error-list {
     background-color: #fce8e8 !important;
     color: #c0392b !important;
     border-color: #fadbd8 !important;
 }
 
-/* FORZAMOS EL VERDE solo cuando tenga la clase success-list */
 .alert-auth.success-list {
     background-color: #eafaf1 !important;
     color: #27ae60 !important;
     border-color: #d4efdf !important;
 }
 
-/* Iconos */
 .alert-auth i {
     margin-right: 10px;
 }
 
-/* --- ESTILOS PARA LA VALIDACIÓN JS --- */
-
-/* El borde rojo del input */
 .input-error {
-    border-bottom: 2px solid #e74c3c !important; /* Rojo intenso */
-    background-color: #fff5f5 !important; /* Fondo rosita muy suave */
+    border-bottom: 2px solid #e74c3c !important;
+    background-color: #fff5f5 !important; 
     transition: all 0.3s ease;
 }
 
-/* El texto pequeño del error que crea tu JS */
 .msg-error-js {
     display: block;
     color: #e74c3c;
@@ -1119,13 +1065,11 @@ html {
     animation: slideDown 0.3s ease-out;
 }
 
-/* Animación para que el error baje suavemente */
 @keyframes slideDown {
     from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- SECCIÓN SOBRE NOSOTRAS --- */
 .about-page-elegance {
     padding: 60px 20px;
     background-color: #fff;
@@ -1143,7 +1087,7 @@ html {
 }
 
 .subtitle-nuria {
-    font-family: 'Playfair Display', serif; /* O una fuente elegante cursiva */
+    font-family: 'Playfair Display', serif; 
     color: #d4a373;
     font-size: 1.8rem;
     margin-top: -10px;
@@ -1169,7 +1113,7 @@ html {
 
 .about-img-wrapper img {
     width: 100%;
-    border-radius: 20px 0 20px 0; /* Corte elegante */
+    border-radius: 20px 0 20px 0; 
     box-shadow: 15px 15px 30px rgba(0,0,0,0.1);
 }
 
@@ -1215,16 +1159,6 @@ html {
     font-style: normal;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-    
-    .about-header h2 { font-size: 2rem; }
-    .subtitle-nuria { font-size: 1.4rem; }
-}
 
 
 .auth-form .form-group { margin-bottom: 20px; }
@@ -1268,15 +1202,510 @@ html {
     color: white;
 }
 
-/* Estado cancelada en gris para que no resalte tanto como las activas */
 .cita-status.cancelada {
     color: #888;
     background: #eee;
 }
 
-/* Para que los errores de validación no tengan puntos de lista */
 .error-msg-js, .errors ul {
     list-style: none;
     padding: 0;
     margin: 0;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.comentario-container {
+    padding: 10px 5px;
+}
+
+.form-group-elegance {
+    margin-bottom: 20px;
+}
+
+.form-group-elegance label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.input-elegance {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #f9f9f9;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.input-elegance:focus {
+    outline: none;
+    border-color: #d4a373;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(212, 163, 115, 0.1);
+}
+
+textarea.input-elegance {
+    resize: vertical;
+}
+
+.btn-comentar {
+    background-color: #f8bbd0; 
+    color: #880e4f; 
+    border: 2px solid #f48fb1;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 20px; 
+    cursor: pointer;
+    width: auto;
+    min-width: 180px;
+    margin: 20px auto 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-comentar:hover {
+    background-color: #f48fb1; 
+    color: white;
+    transform: scale(1.05);
+}
+
+.opiniones-page {
+    padding: 60px 0;
+    background-color: #fff9fb; 
+}
+
+.opiniones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.opinion-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #fce4ec;
+    box-shadow: 0 10px 20px rgba(244, 143, 177, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.opinion-card:hover {
+    transform: translateY(-10px);
+    border-color: #f48fb1;
+}
+
+.opinion-card .stars {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.opinion-card .comentario {
+    font-style: italic;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.opinion-footer {
+    border-top: 1px solid #fce4ec;
+    padding-top: 15px;
+}
+
+.opinion-footer .nombre {
+    display: block;
+    font-weight: bold;
+    color: #880e4f;
+}
+
+.opinion-footer .servicio-tag {
+    display: inline-block;
+    background: #f8bbd0;
+    color: #880e4f;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    margin-top: 5px;
+}
+
+.opinion-footer .fecha {
+    display: block;
+    color: #bbb;
+    margin-top: 10px;
+    font-size: 0.8rem;
+}
+
+.error-container-rosita {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid #fce4ec;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(244, 143, 177, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.error-header {
+    color: #ad1457;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.error-header i {
+    background: #f8bbd0;
+    color: white;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.7rem;
+}
+
+.error-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.error-list li {
+    color: #880e4f;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    background: rgba(248, 187, 208, 0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.error-list li::before {
+    content: '•';
+    margin-right: 10px;
+    color: #f48fb1;
+    font-weight: bold;
+}
+
+.nav-menu a.active {
+    color: #b38b59 !important;
+    font-weight: 700;
+    border-bottom: 2px solid #b38b59; 
+}
+.nav-menu a:hover {
+    color: #b38b59;
+}
+
+.opiniones-page {
+    padding: 60px 0;
+    background-color: #fcfcfc; 
+}
+
+.perfil-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.perfil-header h1 {
+    color: #333;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.perfil-header p {
+    color: #777;
+    font-size: 1.1rem;
+}
+
+.opiniones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.opinion-card {
+    background: #ffffff;
+    padding: 30px;
+    border: 1px solid #f0f0f0;
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.opinion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(179, 139, 89, 0.15);
+    border-color: #b38b59; 
+}
+
+
+.stars {
+    color: #ffc107;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.comentario {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.comentario::before {
+    content: '“';
+    font-size: 80px;
+    color: #f2e6d9;
+    position: absolute;
+    top: -40px;
+    left: -20px;
+    z-index: 0;
+    opacity: 0.5;
+    font-family: serif;
+}
+
+.opinion-footer {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    font-size: 0.9rem;
+    color: #888;
+    position: relative;
+    z-index: 1;
+}
+
+.opinion-footer .nombre {
+    font-weight: 700;
+    color: #333;
+    font-size: 1rem;
+    width: 100%; 
+    margin-bottom: 10px;
+}
+
+.servicio-tag {
+    background-color: #fdf2e9; 
+    color: #b38b59; 
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+
+.fecha {
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+.empty-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    color: #777;
+    font-size: 1.2rem;
+}
+
+.opiniones-page .container {
+    max-width: 1200px;
+    margin: 0 auto;   
+    padding: 0 40px; 
+}
+
+.opiniones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px; 
+    justify-content: center;
+}
+
+.cita-status.completada {
+    background-color: #eff6ff; 
+    color: #1d4ed8;           
+    border: 1px solid #bfdbfe;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+}
+/* ==========================
+   BLOQUE RESPONSIVE FINAL 
+   ==========================*/
+
+@media (max-width: 768px) {
+    
+    /* MENÚ HAMBURGUESA */
+    .nav-menu {
+        display: none !important;
+        flex-direction: column;
+        position: absolute;
+        top: 70px; 
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        z-index: 999;
+        gap: 20px !important;
+        margin: 0 !important; 
+    }
+
+    .nav-menu.open {
+        display: flex !important;
+    }
+
+    .menu-toggle {
+        display: block !important;
+        font-size: 1.8rem;
+        color: #d4a3a3;
+        cursor: pointer;
+        order: 2;
+    }
+
+    .nav-container {
+        padding: 10px 20px;
+        justify-content: space-between;
+    }
+
+    .nav-logo-custom { order: 1; }
+    .nav-actions { display: none !important; }
+    .hero-content-wrapper {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 40px 20px;
+        gap: 30px;
+    }
+
+    .hero-text h1 { font-size: 2rem; }
+    
+    .hero-visual img {
+        width: 100%;
+        max-width: 280px;
+        height: auto;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .table-card {
+        overflow-x: auto;
+        margin: 10px;
+    }
+
+    .admin-success-box, .admin-error-box, [style*="background-color"] {
+        width: 90% !important;
+        margin: 15px auto !important;
+        white-space: normal !important;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .only-mobile {
+        display: block !important;
+    }
+
+    .nav-actions {
+        display: none !important;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr !important; 
+        text-align: center;
+    }
+
+    .contacto-flex {
+        flex-direction: column !important; 
+    }
+    .contacto-datos, .contacto-form {
+        width: 100% !important;
+        padding: 0 !important;
+    }
+    .contacto-form {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    .about-grid {
+        grid-template-columns: 1fr !important; 
+        gap: 30px !important;
+        padding: 0 10px;
+    }
+
+    .about-header h2 {
+        font-size: 2rem !important; 
+    }
+
+    .subtitle-nuria {
+        font-size: 1.3rem !important;
+    }
+
+    .about-img-wrapper {
+        order: -1; 
+        max-width: 100%;
+    }
+
+    .about-img-wrapper img {
+        border-radius: 20px; 
+        height: auto;
+    }
+
+    .about-description {
+        text-align: center; 
+    }
+
+    .about-description p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        text-align: center; 
+    }
+
+    .about-quote {
+        padding-left: 0;
+        border-left: none;
+        border-top: 3px solid #f5e6e8;
+        padding-top: 20px;
+        margin-top: 30px;
+    }
 }
